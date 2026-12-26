@@ -16,6 +16,7 @@ mod db;
 mod cue_tools;
 mod deck;
 mod demo;
+mod drives;
 mod dupes;
 mod device_ext;
 mod edit_audio;

@@ -1181,13 +1181,12 @@ fn devices_tree(app: &mut App, ui: &mut Ui) {
                 if app.export_job.is_some() {
                     app.toast_err("Wait for the export to finish before disconnecting the device.");
                 } else {
-                    match std::process::Command::new("/usr/sbin/diskutil").arg("eject").arg(&root).output() {
-                        Ok(o) if o.status.success() => {
+                    match crate::drives::eject(&root) {
+                        Ok(()) => {
                             app.toast(format!("{name} can now be removed safely."));
                             app.set_view(View::Device { root: String::new(), node: None });
                             app.scan_devices();
                         }
-                        Ok(o) => app.toast_err(format!("Could not disconnect {name}: {}", String::from_utf8_lossy(&o.stderr).trim())),
                         Err(e) => app.toast_err(format!("Could not disconnect {name}: {e}")),
                     }
                 }
@@ -1256,13 +1255,12 @@ fn devices_tree(app: &mut App, ui: &mut Ui) {
                 if app.export_job.is_some() {
                     app.toast_err("Wait for the export to finish before disconnecting the device.");
                 } else {
-                    match std::process::Command::new("/usr/sbin/diskutil").arg("eject").arg(&r2).output() {
-                        Ok(o) if o.status.success() => {
+                    match crate::drives::eject(&r2) {
+                        Ok(()) => {
                             app.toast("The device can now be removed safely.");
                             app.set_view(View::Device { root: String::new(), node: None });
                             app.scan_devices();
                         }
-                        Ok(o) => app.toast_err(format!("Could not disconnect the device: {}", String::from_utf8_lossy(&o.stderr).trim())),
                         Err(e) => app.toast_err(format!("Could not disconnect the device: {e}")),
                     }
                 }
