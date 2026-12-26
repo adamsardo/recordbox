@@ -397,7 +397,7 @@ pub fn bar_phase_vote(env: &Uba, bpm: f32, sr: i32, list: &mut [BeatInfo]) -> Vo
     let (n1, n2, n3, n4) = (loud[0], loud[1], loud[2], loud[3]);
     // --- votes of the start and the end
     let mut e = [0i32; 4];
-    let mut vote = |x: i32, e: &mut [i32; 4]| {
+    let vote = |x: i32, e: &mut [i32; 4]| {
         if (1..=4).contains(&x) {
             e[(x - 1) as usize] += 1;
         }

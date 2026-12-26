@@ -3,10 +3,9 @@
 //! whether recordbox has an action for the input rows and a source for the output rows, and
 //! for those it has neither, why. Read-only; nothing here is shipped data.
 
-use crate::midi::{in_class, input_acts, output_source, InClass};
+use crate::midi::{in_class, input_acts, output_source};
 use crate::midi_csv::{CsvFile, Kind};
 use std::collections::{BTreeMap, BTreeSet};
-use std::path::Path;
 
 /// One function name with one row type, as the mapping files use it.
 #[derive(Clone, Debug)]

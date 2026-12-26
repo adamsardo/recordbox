@@ -1340,8 +1340,8 @@ impl Cfx {
             self.color += (target - self.color).clamp(-step * span, step * span);
             let c = self.color;
             // How far from the centre, 0..1, and which side.
-            let depth = ((c - 0.5).abs() * 2.0).min(1.0);
-            let right = c > 0.5;
+            let _depth = ((c - 0.5).abs() * 2.0).min(1.0);
+            let _right = c > 0.5;
             let p = param.clamp(0.0, 1.0);
             match self.kind {
                 3 => {

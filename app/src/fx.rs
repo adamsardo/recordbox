@@ -2382,7 +2382,7 @@ impl Slot {
         let st_shift = stretch_shift(speed, !multi && b1);
         let stages = if multi { (6, 6) } else { phaser_stages(k2) };
         let (helix_keep, helix_in) = helix_law(level);
-        let env_k = (1.0 - (-1.0 / (0.002 * r)).exp(), 1.0 - (-1.0 / (0.12 * r)).exp());
+        let _env_k = (1.0 - (-1.0 / (0.002 * r)).exp(), 1.0 - (-1.0 / (0.12 * r)).exp());
         // The FX+ reverbs: the main knob and TIME in 8-bit steps, REVERB UP's band-pass and
         // the FILTER knob's filter on the reverb (single mode).
         let fxp_v = (level * 255.9).floor().min(255.0);
@@ -2699,7 +2699,7 @@ impl Slot {
                     self.odd = !self.odd;
                 }
             }
-            let m = level * g;
+            let _m = level * g;
             let (il, ir) = (dl * target, dr * target);
             // The dry sound (whole for the echoes) and the wet sound, mixed by the effect's
             // law; the on/off gate moves both gains over 3.33 ms.

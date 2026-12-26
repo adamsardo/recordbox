@@ -4129,7 +4129,7 @@ impl App {
         if self.node(pl).map(|n| n.kind != NodeKind::Playlist).unwrap_or(true) {
             return;
         }
-        let mut cur = self.db.playlist_tracks(pl).unwrap_or_default();
+        let cur = self.db.playlist_tracks(pl).unwrap_or_default();
         if cur.len() + ids.len() > 10000 {
             self.toast_err("Up to 10000 tracks can be added in one playlist");
             return;
