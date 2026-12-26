@@ -335,7 +335,7 @@ pub fn segments(ts: &[f64], tol: f64) -> Vec<(usize, usize, f64, f64)> {
 
 /// Runs shorter than 8 beats are tracking noise more often than music: each joins the
 /// neighbour whose tempo is closer, and the joined run is fitted again.
-fn merge_short(ts: &[f64], mut segs: Vec<(usize, usize, f64, f64)>) -> Vec<(usize, usize, f64, f64)> {
+fn merge_short(_ts: &[f64], mut segs: Vec<(usize, usize, f64, f64)>) -> Vec<(usize, usize, f64, f64)> {
     loop {
         if segs.len() < 2 {
             return segs;

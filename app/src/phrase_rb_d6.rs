@@ -48,7 +48,7 @@ pub fn irregular_judge(p0: i32, p1: i32, p2: &[i32], flags: &[f64], bar: i32, p5
     let v26: Vec<u8> = ll.iter().flat_map(|x| [*x; 4]).collect();
     let mut last: Vec<i32> = p2.to_vec();
     let mut v52 = p1;
-    let mut lp = |x: i32, last: &mut Vec<i32>, v52: &mut i32| -> Option<()> {
+    let lp = |x: i32, last: &mut Vec<i32>, v52: &mut i32| -> Option<()> {
         let (c, v) = verse_hook_judge_lowpeak(x, flags, bar, ll)?;
         *v52 = c;
         *last = v;
