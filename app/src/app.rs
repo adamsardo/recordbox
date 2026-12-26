@@ -4129,7 +4129,7 @@ impl App {
         if self.node(pl).map(|n| n.kind != NodeKind::Playlist).unwrap_or(true) {
             return;
         }
-        let mut cur = self.db.playlist_tracks(pl).unwrap_or_default();
+        let cur = self.db.playlist_tracks(pl).unwrap_or_default();
         if cur.len() + ids.len() > 10000 {
             self.toast_err("Up to 10000 tracks can be added in one playlist");
             return;
@@ -4328,28 +4328,7 @@ impl App {
 
     // ------------------------------------------------------------------ devices / export
     pub fn scan_devices(&mut self) {
-        let mut found: Vec<(String, String, String)> = vec![];
-        let mount = std::process::Command::new("/sbin/mount").output().map(|o| String::from_utf8_lossy(&o.stdout).to_string()).unwrap_or_default();
-        for line in mount.lines() {
-            // "/dev/disk4s1 on /Volumes/USB (msdos, local, nodev, nosuid, noowners)"
-            let Some((_, rest)) = line.split_once(" on ") else { continue };
-            let Some((mp, opts)) = rest.rsplit_once(" (") else { continue };
-            if !mp.starts_with("/Volumes/") {
-                continue;
-            }
-            let fs = opts.split(',').next().unwrap_or("").trim().to_string();
-            if !matches!(fs.as_str(), "msdos" | "exfat" | "hfs" | "apfs") || opts.contains("read-only") {
-                continue;
-            }
-            let name = mp.trim_start_matches("/Volumes/").to_string();
-            let root = std::path::Path::new(mp);
-            // Skip app installer images unless they already hold a device library.
-            let installer = root.join("Applications").exists() || std::fs::read_dir(root).map(|d| d.flatten().any(|e| e.path().extension().map(|x| x == "app").unwrap_or(false))).unwrap_or(false);
-            if name == "Recovery" || (installer && !root.join("PIONEER").exists()) {
-                continue;
-            }
-            found.push((mp.to_string(), name, fs));
-        }
+        let mut found: Vec<(String, String, String)> = crate::drives::list().into_iter().map(|d| (d.root, d.name, d.fs)).collect();
         for extra in &self.prefs.devices_extra {
             if std::path::Path::new(extra).is_dir() {
                 let name = std::path::Path::new(extra).file_name().map(|s| s.to_string_lossy().to_string()).unwrap_or_default();

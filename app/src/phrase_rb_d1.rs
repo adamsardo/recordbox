@@ -541,13 +541,13 @@ pub fn uta_umu(spec: &Mat2) -> Vec<f64> {
         let row = sm.row(r);
         let mut s = 0.0;
         for j in 111..743 {
-            s += exp10(row.get(j).copied().unwrap_or(0.0) * 0.05);
+            s += (row.get(j).copied().unwrap_or(0.0) * 0.05 * std::f64::consts::LN_10).exp();
         }
         lvl[r] = (s * 0.0015822784810126582).log10() * 20.0;
     }
     let mut v33 = 0.0;
     for v in &lvl {
-        v33 += exp10(v * 0.05);
+        v33 += (v * 0.05 * std::f64::consts::LN_10).exp();
     }
     let v34 = (v33 / rows as f64).log10();
     let v37 = v34 * 38.8;
@@ -565,3 +565,4 @@ pub fn uta_umu(spec: &Mat2) -> Vec<f64> {
     }
     out
 }
+
